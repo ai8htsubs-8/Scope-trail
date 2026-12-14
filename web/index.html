@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#101e32">
+    <title>ScopeTrail · Basic reconnaissance</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="ScopeTrail home">
+          <span class="brand-mark" aria-hidden="true">S<span>›</span></span>
+          <span>ScopeTrail<span class="brand-subtitle">Basic reconnaissance</span></span>
+        </a>
+        <div class="server-status" id="server-status"><span class="status-dot" aria-hidden="true"></span><span id="server-label">Connecting to server</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">DOMAIN INTELLIGENCE</p>
+        <h1 id="page-title">Start with the basics.</h1>
+        <p class="intro-copy">Explore DNS records and public registration details, one domain at a time.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="panel setup-panel" aria-labelledby="setup-title">
+          <div class="panel-heading"><span class="step-number" aria-hidden="true">01</span><h2 id="setup-title">Configure lookup</h2></div>
+          <form id="recon-form">
+            <label class="field-label" for="target">Domain or hostname</label>
+            <input id="target" name="target" type="text" placeholder="example.com" required maxlength="253" spellcheck="false" autocapitalize="none" autocomplete="off" aria-describedby="target-help">
+            <p class="field-help" id="target-help">Enter a hostname without a path or port.</p>
+
+            <fieldset>
+              <legend>Lookup types</legend>
+              <label class="lookup-option" for="dns-option">
+                <input id="dns-option" name="dns" type="checkbox" checked>
+                <span><span class="option-title">DNS records</span><span class="option-description">Domain name resolution</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1.5"/><rect x="2" y="16" width="8" height="5" rx="1.5"/><rect x="14" y="16" width="8" height="5" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+              </label>
+              <label class="lookup-option" for="whois-option">
+                <input id="whois-option" name="whois" type="checkbox" checked>
+                <span><span class="option-title">WHOIS information</span><span class="option-description">Public registration details</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M6.5 16v-1a2.5 2.5 0 0 1 5 0v1M14 8h3M14 12h3M14 16h3"/></svg>
+              </label>
+            </fieldset>
+
+            <button class="button button-primary" id="run-button" type="submit"><span class="run-icon" aria-hidden="true">↗</span><span id="run-label">Run reconnaissance</span></button>
+            <button class="button button-clear" id="clear-button" type="button">Clear</button>
+            <p class="scope-note">Each lookup runs independently. Available results stay visible if one lookup fails.</p>
+          </form>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title">
+          <div class="results-heading">
+            <div class="panel-heading"><span class="step-number" aria-hidden="true">02</span><h2 id="results-title">Lookup results</h2></div>
+            <div class="exports" aria-label="Download results">
+              <button class="button button-export" id="download-json" type="button" disabled aria-label="Download results as JSON">↓ JSON</button>
+              <button class="button button-export" id="download-markdown" type="button" disabled aria-label="Download results as Markdown">↓ Markdown</button>
+            </div>
+          </div>
+
+          <div class="run-status" id="run-status" role="status" aria-live="polite" aria-atomic="true">Ready when you are. Enter a domain and choose your lookups.</div>
+          <div class="request-error" id="request-error" role="alert" hidden></div>
+
+          <article class="panel result-card" id="dns-card" aria-labelledby="dns-title">
+            <div class="result-heading"><h3 id="dns-title"><span class="result-symbol" aria-hidden="true">⌘</span>DNS records</h3><span class="result-badge" id="dns-badge">Ready</span></div>
+            <div class="result-empty" id="dns-empty"><span class="empty-line" aria-hidden="true"></span><p>DNS results will appear here.</p><span>Run a lookup to resolve this domain.</span></div>
+            <pre class="result-output" id="dns-output" tabindex="0" aria-label="DNS lookup output" hidden></pre>
+          </article>
+
+          <article class="panel result-card" id="whois-card" aria-labelledby="whois-title">
+            <div class="result-heading"><h3 id="whois-title"><span class="result-symbol" aria-hidden="true">◎</span>WHOIS information</h3><span class="result-badge" id="whois-badge">Ready</span></div>
+            <div class="result-empty" id="whois-empty"><span class="empty-line" aria-hidden="true"></span><p>WHOIS results will appear here.</p><span>Run a lookup to retrieve registration details.</span></div>
+            <pre class="result-output" id="whois-output" tabindex="0" aria-label="WHOIS lookup output" hidden></pre>
+          </article>
+        </section>
+      </div>
+      <footer class="site-footer"><span>ScopeTrail <span class="footer-divider" aria-hidden="true">/</span> Basic reconnaissance</span><a href="http://127.0.0.1:8003">127.0.0.1:8003 <span aria-hidden="true">↗</span></a></footer>
+    </main>
+  </body>
+</html>
